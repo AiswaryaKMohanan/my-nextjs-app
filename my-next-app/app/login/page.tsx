@@ -2,30 +2,55 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+// import { signIn } from 'next-auth/react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+const router = useRouter();
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
 
-    if (!email || !password) {
-      setError('Please enter email and password');
-      return;
-    }
+  // const handleLogin = async (e: React.FormEvent) => {
+  //   e.preventDefault();
 
+  //   if (!email || !password) {
+  //     setError('Please enter email and password');
+  //     return;
+  //   }
     // Mock login API call
-    try {
-      // const res = await fetch('/api/login', { ... })
-      console.log({ email, password });
-      setError('');
-      alert('Logged in successfully! (mock)');
-    } catch (err) {
-      setError('Invalid credentials');
-    }
+    // try {
+      // const res = await fetch('/api/auth/login', {
+      //   method:'POST',
+      // headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ email, password }),
+
+    //    await signIn("credentials", {
+    //   email,
+    //   password,
+    //   redirect: false,
+    //   // callbackUrl: "/dashboard", // <-- key
+    // });
+
+      
+    // } catch (err) {
+    //   setError('Invalid credentials');
+    // }
+   async function handleLogin() {
+  const res = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+  if (res.ok) {
+  router.push("/dashboard"); // <--- required
+} else {
+  setError("Login failed");
+}
   };
+
+  
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center">
@@ -70,7 +95,6 @@ export default function LoginPage() {
             className="mb-4 p-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
             placeholder="********"
           />
-
           <button
             type="submit"
             className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-2 rounded mb-4"
@@ -85,7 +109,7 @@ export default function LoginPage() {
 
         <div className="border-t border-gray-300 pt-4">
           <p className="text-center text-gray-700 mb-2">New to Amazon?</p>
-          <button className="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 rounded">
+          <button className="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 rounded" onClick={()=>{router.push('/register')}}>
             Create your Amazon account
           </button>
         </div>

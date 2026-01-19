@@ -1,5 +1,6 @@
 import Image from 'next/image';
-
+import LogoutButton from '../components/logoutButton/page';
+// import { auth } from '../lib/auth';
 export interface Product{
    id: number;
   title: string;
@@ -8,10 +9,14 @@ export interface Product{
 }
 export default async function Dashboard(){
 
-const messageres = await fetch('http://localhost:3000/api/hello', {
-  cache: 'no-store',
-});
-const message = await messageres.json()
+  // const session = await auth();
+  // console.log(session);
+  
+
+// const messageres = await fetch('http://localhost:3000/api/hello', {
+//   cache: 'no-store',
+// });
+// const message = await messageres.json()
 
    const res = await fetch("https://fakestoreapi.com/products", {
     next: { revalidate: 120 }, // ISR: refresh every 30 sec
@@ -24,7 +29,7 @@ const message = await messageres.json()
      >
 
  <main className="p-6 min-h-screen">
-  <p>{message.message}</p>
+  {/* <p>{message.message}</p> */}
       <h1 className="text-3xl font-bold mb-6">Product Dashboard</h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -50,6 +55,7 @@ const message = await messageres.json()
           </div>
         ))}
       </div>
+      <LogoutButton></LogoutButton>
     </main>
     </div>
   </>
