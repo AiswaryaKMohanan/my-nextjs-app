@@ -23,17 +23,27 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
-    <div>
-   
-      <html lang="en">
-        <body>{children}</body>
-      </html>
-      <footer
-        style={{ padding: "16px", background: "#f5f5f5", marginTop: "40px" }}
-      >
-        <p>© 2025 My Website. All rights reserved.</p>
-      </footer>
-    </div>
+    <html lang="en">
+      <body className="min-h-screen">
+        <div className="min-h-screen flex flex-col">
+          {/* Header */}
+          <header className="h-16 flex items-center px-6 border-b">
+            <h1 className="text-lg font-semibold">My App</h1>
+          </header>
+
+          {/* Main content */}
+          <main className="flex-1 px-6 py-4">
+            {children}
+          </main>
+
+          {/* Footer */}
+          <footer className="h-12 flex items-center justify-center border-t text-sm text-gray-500">
+            © 2025 My App
+          </footer>
+        </div>
+      </body>
+    </html>
   );
 }
