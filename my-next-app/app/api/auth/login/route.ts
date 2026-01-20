@@ -63,18 +63,7 @@ export async function POST(req: Request) {
 
   // Mock login
   const isUser= email == 'user@example.com' && password == 'password123'
-  // if (isUser) {
-  //   return new Response(
-  //     JSON.stringify({
-  //       id: "1",
-  //       name: "Test User",
-  //       email,
-  //       role: "user",
-  //       accessToken: "mock-jwt-token",
-  //     }),
-  //     { status: 200, headers: { "Content-Type": "application/json" } }
-  //   );
-  // }
+  
   if(!isUser){
 return new Response(
     JSON.stringify({ error: "Invalid credentials" }),
@@ -104,9 +93,9 @@ return new Response(
     response.cookies.set("token",token,{
       httpOnly:true,
       secure:process.env.NODE_ENV == 'production',
-      sameSite: "strict",
+      sameSite: "lax",
       path:"/",
-      maxAge:60 * 60 * 24 * 7 // 7 days
+      maxAge:60 * 60 * 24 * 2 // 7 days
 
     });
     return response

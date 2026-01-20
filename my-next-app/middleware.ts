@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 // import jwt from "jsonwebtoken";
 
 export function middleware(req: NextRequest) {
-  console.log("Middleware running on:", req.nextUrl.pathname);
 
   const token = req.cookies.get("token")?.value;
   console.log("JWT token found:", token);
