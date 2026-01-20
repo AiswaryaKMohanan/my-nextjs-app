@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import './globals.css';
+import AppHeader from "./appHeader/page";
 // import Header from "./components/AppHeader";
 // import Link from "next/link";
 
@@ -32,7 +33,8 @@ export default function RootLayout({
           <header className="h-16 flex items-center px-6 border-b">
             <h1 className="text-lg font-semibold">My App</h1>
           </header>
-
+          
+<AppHeader></AppHeader>
           {/* Main content */}
           <main className="flex-1 px-6 py-4">
             {children}
